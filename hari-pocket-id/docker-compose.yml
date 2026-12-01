@@ -1,0 +1,27 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hari-pocket-id_server_1
+      APP_PORT: 1411
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    image: ghcr.io/pocket-id/pocket-id:v2
+    init: true
+    restart: on-failure
+    stop_grace_period: 1m
+    volumes:
+      - ${APP_DATA_DIR}/data:/app/data
+    environment:
+      APP_URL: "https://${DEVICE_DOMAIN_NAME}:1411"
+      ENCRYPTION_KEY: "${APP_PASSWORD}"
+      ANALYTICS_DISABLED: "true"
+      VERSION_CHECK_DISABLED: "true"
+    healthcheck:
+      test: ["CMD", "/app/pocket-id", "healthcheck"]
+      interval: 90s
+      timeout: 5s
+      retries: 2
+      start_period: 10s
