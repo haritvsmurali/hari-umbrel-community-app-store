@@ -1,10 +1,10 @@
 manifestVersion: 1
 id: hari-kodi
-name: Kodi (Chorus2)
+name: Kodi
 tagline: Browse and control Kodi from your web browser
 icon: https://kodi.wiki/images/f/f8/Logo-transparent_bare_256px.png
 category: Media
-version: "1.1.0"
+version: "1.1.1"
 port: 8080
 description: >-
   A lightweight headless Kodi server with Kodi's Chorus2 web interface.
@@ -17,10 +17,10 @@ submission: https://github.com/haritvsmurali/hari-umbrel-community-app-store
 repo: https://github.com/matthuisman/docker-kodi-headless
 support: https://github.com/matthuisman/docker-kodi-headless/issues
 releaseNotes: >-
-  Replaces the noVNC desktop image with a lightweight headless Kodi image.
-  The app proxy now serves Kodi's web interface on port 8080.
+  Renames the app to Kodi and enables the Kodi HTTP web server on port 8080
+  with authentication using the Umbrel-generated app password.
 dependencies: []
 path: ""
-defaultUsername: ""
+defaultUsername: "kodi"
 defaultPassword: ""
 deterministicPassword: true
