@@ -5,7 +5,7 @@ A small community app store for my Umbrel installations.
 ## Included apps
 
 - **Pocket ID** — self-hosted OpenID Connect identity provider with passkey authentication.
-- **Kodi (Chorus2)** — lightweight headless Kodi server with browser-based library browsing and playback control.
+- **Kodi** — lightweight headless Kodi server with browser-based library browsing and playback control.
 
 ## Add this store to umbrelOS
 
@@ -17,12 +17,14 @@ A small community app store for my Umbrel installations.
 
 4. Open **Hari's Umbrel Apps**, choose an app, and install it.
 
-## Kodi (Chorus2) notes
+## Kodi notes
 
 - Uses `matthuisman/kodi-headless:Omega` (Kodi 21 / Omega), without a virtual desktop or noVNC.
-- The app proxy opens Kodi's web interface on port `8080`. Chorus2 is Kodi's browser-based web interface; it is not the full Kodi TV interface.
+- The app proxy opens Kodi's web interface on port `8080`. Kodi's HTTP web server is enabled on first start, with HTTP Basic Authentication.
+- Sign in to the Kodi web interface with username `kodi` and the Umbrel-generated app password.
+- The first-start configuration enables Kodi's web server and remote-control interface. It is written only if `advancedsettings.xml` does not already exist.
 - Kodi configuration is stored persistently under the app data directory mounted at `/config/.kodi`.
-- Kodi's web server and remote-control interfaces should be protected. Keep this app on a trusted LAN/private VPN and do not expose it directly to the public internet.
+- Keep this app on a trusted LAN/private VPN and do not expose it directly to the public internet.
 - The previous noVNC container's data directory is not automatically migrated to the new image's configuration layout. Back up the old app data before updating if you need to preserve settings or add-ons.
 
 ## Pocket ID notes
