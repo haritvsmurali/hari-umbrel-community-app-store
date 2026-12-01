@@ -1,0 +1,26 @@
+manifestVersion: 1
+id: hari-kodi
+name: Kodi
+tagline: Full Kodi media centre interface in your browser
+icon: https://kodi.tv/favicon.ico
+category: Media
+version: "1.0.0"
+port: 8000
+description: >-
+  Run Kodi in a headless container and access its full graphical interface
+  through your browser using noVNC. Kodi settings, add-ons and library
+  configuration persist across restarts.
+developer: Kodi contributors
+website: https://kodi.tv
+submitter: Hari
+submission: https://github.com/haritvsmurali/umbrel-community-app-store
+repo: https://github.com/fhriley/kodi-headless-novnc
+support: https://github.com/fhriley/kodi-headless-novnc/issues
+releaseNotes: >-
+  Initial Umbrel community package using the Kodi 21 Omega image with
+  browser-based noVNC access.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: true
