@@ -7,11 +7,41 @@ services:
       APP_PORT: 8080
       PROXY_AUTH_ADD: "false"
 
+  config_init:
+    image: alpine:3.20
+    restart: "no"
+    volumes:
+      - ${APP_DATA_DIR}/config:/config/.kodi
+    environment:
+      APP_PASSWORD: "${APP_PASSWORD}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        mkdir -p /config/.kodi/userdata
+        if [ ! -f /config/.kodi/userdata/advancedsettings.xml ]; then
+          cat > /config/.kodi/userdata/advancedsettings.xml <<EOF
+        <advancedsettings>
+          <services>
+            <webserver>true</webserver>
+            <webserverport>8080</webserverport>
+            <webserverauthentication>true</webserverauthentication>
+            <webserverusername>kodi</webserverusername>
+            <webserverpassword>$APP_PASSWORD</webserverpassword>
+            <esenabled>true</esenabled>
+            <esallinterfaces>true</esallinterfaces>
+          </services>
+        </advancedsettings>
+        EOF
+        fi
+
   server:
     image: matthuisman/kodi-headless:Omega
     init: true
     restart: on-failure
     stop_grace_period: 1m
+    depends_on:
+      config_init:
+        condition: service_completed_successfully
     volumes:
       - ${APP_DATA_DIR}/config:/config/.kodi
     environment:
