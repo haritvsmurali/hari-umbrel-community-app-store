@@ -5,6 +5,7 @@ A small community app store for my Umbrel installations.
 ## Included apps
 
 - **Pocket ID** — self-hosted OpenID Connect identity provider with passkey authentication.
+- **Kodi** — full Kodi graphical interface accessible in a browser through noVNC.
 
 ## Add this store to umbrelOS
 
