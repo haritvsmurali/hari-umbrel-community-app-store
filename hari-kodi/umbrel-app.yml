@@ -2,7 +2,7 @@ manifestVersion: 1
 id: hari-kodi
 name: Kodi
 tagline: Full Kodi media centre interface in your browser
-icon: https://kodi.tv/favicon.ico
+icon: https://kodi.wiki/images/f/f8/Logo-transparent_bare_256px.png
 category: Media
 version: "1.0.0"
 port: 8000
@@ -13,7 +13,7 @@ description: >-
 developer: Kodi contributors
 website: https://kodi.tv
 submitter: Hari
-submission: https://github.com/haritvsmurali/umbrel-community-app-store
+submission: https://github.com/haritvsmurali/hari-umbrel-community-app-store
 repo: https://github.com/fhriley/kodi-headless-novnc
 support: https://github.com/fhriley/kodi-headless-novnc/issues
 releaseNotes: >-
