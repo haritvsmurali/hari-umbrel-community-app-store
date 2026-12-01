@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: hari-pocket-id
+name: Pocket ID
+tagline: Self-hosted OIDC identity provider with passkeys
+icon: https://pocket-id.org/favicon.ico
+category: Security
+version: "1.0.0"
+port: 1411
+description: >-
+  Pocket ID is a lightweight, self-hosted OpenID Connect identity provider
+  with passkey-first authentication.
+
+  This Umbrel package uses Pocket ID's official v2 container image and stores
+  its database and uploads persistently. HTTPS is required for passkeys.
+developer: Pocket ID contributors
+website: https://pocket-id.org
+submitter: Hari
+submission: https://github.com/haritvsmurali/umbrel-community-app-store
+repo: https://github.com/pocket-id/pocket-id
+support: https://github.com/pocket-id/pocket-id/issues
+releaseNotes: >-
+  Initial Umbrel community package using the official Pocket ID v2 image.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: true
