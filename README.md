@@ -15,7 +15,14 @@ A small community app store for my Umbrel installations.
 
    `https://github.com/haritvsmurali/umbrel-community-app-store`
 
-4. Open **Hari's Umbrel Apps**, find **Pocket ID**, and install it.
+4. Open **Hari's Umbrel Apps**, choose **Pocket ID** or **Kodi**, and install it.
+
+## Kodi notes
+
+- The package uses `fhriley/kodi-headless-novnc:Omega` (Kodi 21 / Omega) and publishes the browser-based noVNC GUI through Umbrel on port `8000`.
+- Kodi settings, add-ons, and its library configuration persist under the app data directory mounted at `/data`.
+- The noVNC interface does not add its own login. Keep access to this Umbrel app restricted to your trusted LAN or private VPN; do not expose it directly to the public internet.
+- The image also documents VNC on port `5900`, Kodi web UI on `8080`, websockets on `9090`, and event server on UDP `9777`; this Umbrel package exposes the noVNC GUI only.
 
 ## Pocket ID notes
 
