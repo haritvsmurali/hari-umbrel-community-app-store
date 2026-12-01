@@ -4,15 +4,17 @@ services:
   app_proxy:
     environment:
       APP_HOST: hari-kodi_server_1
-      APP_PORT: 8000
+      APP_PORT: 8080
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: fhriley/kodi-headless-novnc:Omega
+    image: matthuisman/kodi-headless:Omega
     init: true
     restart: on-failure
     stop_grace_period: 1m
     volumes:
-      - ${APP_DATA_DIR}/data:/data
+      - ${APP_DATA_DIR}/config:/config/.kodi
     environment:
       TZ: Asia/Kolkata
+      PUID: "1000"
+      PGID: "1000"
