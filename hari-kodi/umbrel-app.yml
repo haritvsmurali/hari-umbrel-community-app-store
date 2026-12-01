@@ -1,24 +1,24 @@
 manifestVersion: 1
 id: hari-kodi
-name: Kodi
-tagline: Full Kodi media centre interface in your browser
+name: Kodi (Chorus2)
+tagline: Browse and control Kodi from your web browser
 icon: https://kodi.wiki/images/f/f8/Logo-transparent_bare_256px.png
 category: Media
-version: "1.0.0"
-port: 8000
+version: "1.1.0"
+port: 8080
 description: >-
-  Run Kodi in a headless container and access its full graphical interface
-  through your browser using noVNC. Kodi settings, add-ons and library
-  configuration persist across restarts.
+  A lightweight headless Kodi server with Kodi's Chorus2 web interface.
+  Browse your Kodi media library and control playback from a browser without
+  streaming a virtual desktop through noVNC.
 developer: Kodi contributors
 website: https://kodi.tv
 submitter: Hari
 submission: https://github.com/haritvsmurali/hari-umbrel-community-app-store
-repo: https://github.com/fhriley/kodi-headless-novnc
-support: https://github.com/fhriley/kodi-headless-novnc/issues
+repo: https://github.com/matthuisman/docker-kodi-headless
+support: https://github.com/matthuisman/docker-kodi-headless/issues
 releaseNotes: >-
-  Initial Umbrel community package using the Kodi 21 Omega image with
-  browser-based noVNC access.
+  Replaces the noVNC desktop image with a lightweight headless Kodi image.
+  The app proxy now serves Kodi's web interface on port 8080.
 dependencies: []
 path: ""
 defaultUsername: ""
