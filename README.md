@@ -5,7 +5,7 @@ A small community app store for my Umbrel installations.
 ## Included apps
 
 - **Pocket ID** — self-hosted OpenID Connect identity provider with passkey authentication.
-- **Kodi** — full Kodi graphical interface accessible in a browser through noVNC.
+- **Kodi (Chorus2)** — lightweight headless Kodi server with browser-based library browsing and playback control.
 
 ## Add this store to umbrelOS
 
@@ -13,16 +13,17 @@ A small community app store for my Umbrel installations.
 2. Open the menu and choose **Community app stores**.
 3. Add this repository URL:
 
-   `https://github.com/haritvsmurali/umbrel-community-app-store`
+   `https://github.com/haritvsmurali/hari-umbrel-community-app-store`
 
-4. Open **Hari's Umbrel Apps**, choose **Pocket ID** or **Kodi**, and install it.
+4. Open **Hari's Umbrel Apps**, choose an app, and install it.
 
-## Kodi notes
+## Kodi (Chorus2) notes
 
-- The package uses `fhriley/kodi-headless-novnc:Omega` (Kodi 21 / Omega) and publishes the browser-based noVNC GUI through Umbrel on port `8000`.
-- Kodi settings, add-ons, and its library configuration persist under the app data directory mounted at `/data`.
-- The noVNC interface does not add its own login. Keep access to this Umbrel app restricted to your trusted LAN or private VPN; do not expose it directly to the public internet.
-- The image also documents VNC on port `5900`, Kodi web UI on `8080`, websockets on `9090`, and event server on UDP `9777`; this Umbrel package exposes the noVNC GUI only.
+- Uses `matthuisman/kodi-headless:Omega` (Kodi 21 / Omega), without a virtual desktop or noVNC.
+- The app proxy opens Kodi's web interface on port `8080`. Chorus2 is Kodi's browser-based web interface; it is not the full Kodi TV interface.
+- Kodi configuration is stored persistently under the app data directory mounted at `/config/.kodi`.
+- Kodi's web server and remote-control interfaces should be protected. Keep this app on a trusted LAN/private VPN and do not expose it directly to the public internet.
+- The previous noVNC container's data directory is not automatically migrated to the new image's configuration layout. Back up the old app data before updating if you need to preserve settings or add-ons.
 
 ## Pocket ID notes
 
@@ -36,6 +37,8 @@ A small community app store for my Umbrel installations.
 
 ## Upstream documentation
 
+- https://github.com/matthuisman/docker-kodi-headless
+- https://github.com/xbmc/chorus2
 - https://pocket-id.org/docs/setup/installation
 - https://pocket-id.org/docs/configuration/environment-variables
 - https://pocket-id.org/docs/setup/reverse-proxy
