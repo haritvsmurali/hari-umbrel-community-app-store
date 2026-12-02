@@ -32,6 +32,18 @@ A small community app store for my Umbrel installations.
 - Back up the complete app data directory regularly. The SQLite database contains your encrypted vault data; losing it means losing access to the self-hosted vault.
 - This is a community Umbrel package, not an official Umbrel release. The server image itself is published by Bitwarden.
 
+## Filen WebDAV notes
+
+- Open the app in Umbrel and sign in to the Rclone web interface using username `hari` and the app-generated password shown by Umbrel.
+- In the Rclone interface, create a remote named `filen`, choose the `Filen` storage type, and enter your Filen email and password. Complete the two-factor authentication prompt if your Filen account uses 2FA.
+- Rclone's official Filen backend was introduced in Rclone 1.73. The container uses the official `rclone/rclone` image.
+- Once the `filen` remote is saved, the WebDAV service starts automatically on port `8686`. It uses username `hari` and the same Umbrel-generated app password.
+- Connect a WebDAV client on your home network using `http://<UMBREL-LAN-IP>:8686`, or remotely through Tailscale using `http://<UMBREL-TAILSCALE-IP>:8686`.
+- No router port forwarding is required. Do not expose the Rclone management interface or WebDAV port to the public internet.
+- The Rclone management interface has powerful remote-control capabilities. Keep it restricted to your trusted Umbrel access path and use a strong Umbrel app password.
+- Filen credentials and the Rclone configuration are stored persistently under the app data directory. Back up this directory securely.
+- This package is a community integration, not an official Filen or Umbrel release.
+
 ## Kodi notes
 
 - Uses `matthuisman/kodi-headless:Omega` (Kodi 21 / Omega), without a virtual desktop or noVNC.
