@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notesnook — Hari's Umbrel Apps</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111827; color: #e5e7eb; }
+    body { max-width: 760px; margin: 48px auto; padding: 0 22px; line-height: 1.6; }
+    h1 { font-size: 2rem; } h2 { margin-top: 2rem; font-size: 1.2rem; }
+    code { color: #a7f3d0; overflow-wrap: anywhere; }
+    .note { border: 1px solid #374151; border-radius: 12px; padding: 16px; margin: 18px 0; }
+    a { color: #93c5fd; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>Notesnook self-hosted server</h1>
+  <p>The official Notesnook backend stack is running as a set of services on this Umbrel.</p>
+  <div class="note">
+    <strong>Important:</strong> This package is configured for the Tailscale hostname
+    <code>hari-umbrel.tail9236ff.ts.net</code>. Your phone and other clients must be
+    connected to the same Tailscale network to reach these endpoints. The traffic is
+    carried inside Tailscale's encrypted network tunnel; the service endpoints themselves
+    use HTTP.
+  </div>
+  <h2>Server endpoints</h2>
+  <ul>
+    <li>Sync API: <code>http://hari-umbrel.tail9236ff.ts.net:5264</code></li>
+    <li>Identity/auth: <code>http://hari-umbrel.tail9236ff.ts.net:8264</code></li>
+    <li>Realtime events (SSE): <code>http://hari-umbrel.tail9236ff.ts.net:7264</code></li>
+    <li>Monograph publishing: <code>http://hari-umbrel.tail9236ff.ts.net:6264</code></li>
+    <li>Attachments (internal to the sync workflow): <code>http://hari-umbrel.tail9236ff.ts.net:9000</code></li>
+  </ul>
+  <h2>Connect Notesnook</h2>
+  <ol>
+    <li>Install or open Notesnook on your phone/desktop and ensure Tailscale is connected.</li>
+    <li>Back up your existing Notesnook notes before switching accounts. Self-hosted accounts are separate from Notesnook's hosted accounts.</li>
+    <li>Log out, then open Settings → Customization → Servers.</li>
+    <li>Set Sync to <code>http://hari-umbrel.tail9236ff.ts.net:5264</code>.</li>
+    <li>Set Auth to <code>http://hari-umbrel.tail9236ff.ts.net:8264</code>.</li>
+    <li>Set Events/SSE to <code>http://hari-umbrel.tail9236ff.ts.net:7264</code>.</li>
+    <li>Set Monograph to <code>http://hari-umbrel.tail9236ff.ts.net:6264</code>.</li>
+    <li>Tap Test connection, then Save. Create a new account on this server.</li>
+  </ol>
+  <div class="note">
+    <strong>First account and 2FA:</strong> SMTP is not configured in this package.
+    After creating your account, immediately change two-factor authentication to an
+    authenticator app under Settings → Auth. Email-based 2FA and password resets will
+    not work without SMTP.
+  </div>
+  <h2>Before using it seriously</h2>
+  <ul>
+    <li>Self-hosting is currently experimental/unsupported by Streetwriters.</li>
+    <li>Back up the Notesnook app data directory, including MongoDB and S3 data.</li>
+    <li>After creating the account(s) you want, disable public signups by changing
+      <code>DISABLE_SIGNUPS</code> to <code>true</code> in the identity-server,
+      notesnook-server and sse-server environment settings and redeploying the stack.</li>
+    <li>Do not port-forward these service ports to the public internet.</li>
+  </ul>
+  <p>Upstream: <a href="https://github.com/streetwriters/notesnook-sync-server">streetwriters/notesnook-sync-server</a></p>
+</body>
+</html>
