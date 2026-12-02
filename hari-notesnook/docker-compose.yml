@@ -86,7 +86,7 @@ services:
       notesnook-db:
         condition: service_started
     environment:
-      NOTESNOOK_SERVER_PORT: "5264"
+      INSTANCE_NAME: hari-notesnook\n      NOTESNOOK_SERVER_PORT: "5264"
       NOTESNOOK_SERVER_HOST: notesnook-server
       IDENTITY_SERVER_PORT: "8264"
       IDENTITY_SERVER_HOST: identity-server
@@ -121,7 +121,7 @@ services:
       identity-server:
         condition: service_started
     environment:
-      NOTESNOOK_SERVER_PORT: "5264"
+      INSTANCE_NAME: hari-notesnook\n      NOTESNOOK_SERVER_PORT: "5264"
       NOTESNOOK_SERVER_HOST: notesnook-server
       IDENTITY_SERVER_PORT: "8264"
       IDENTITY_SERVER_HOST: identity-server
@@ -159,7 +159,7 @@ services:
       notesnook-server:
         condition: service_started
     environment:
-      NOTESNOOK_SERVER_PORT: "5264"
+      INSTANCE_NAME: hari-notesnook\n      NOTESNOOK_SERVER_PORT: "5264"
       NOTESNOOK_SERVER_HOST: notesnook-server
       IDENTITY_SERVER_PORT: "8264"
       IDENTITY_SERVER_HOST: identity-server
@@ -185,7 +185,7 @@ services:
       notesnook-server:
         condition: service_started
     environment:
-      NOTESNOOK_SERVER_PORT: "5264"
+      INSTANCE_NAME: hari-notesnook\n      NOTESNOOK_SERVER_PORT: "5264"
       NOTESNOOK_SERVER_HOST: notesnook-server
       IDENTITY_SERVER_PORT: "8264"
       IDENTITY_SERVER_HOST: identity-server
