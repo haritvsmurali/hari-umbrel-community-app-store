@@ -1,0 +1,26 @@
+manifestVersion: 1
+id: hari-bitwarden
+name: Bitwarden
+tagline: Official self-hosted password manager
+icon: https://bitwarden.com/favicon.ico
+category: Security
+version: "1.0.0"
+port: 8443
+description: >-
+  Official Bitwarden Lite self-hosted server using Bitwarden's own
+  ghcr.io/bitwarden/lite container image. Uses SQLite for a compact,
+  single-container deployment with persistent vault data.
+developer: Bitwarden Inc.
+website: https://bitwarden.com
+submitter: Hari
+submission: https://github.com/haritvsmurali/hari-umbrel-community-app-store
+repo: https://github.com/bitwarden/self-host
+support: https://bitwarden.com/help/install-and-deploy-lite/
+releaseNotes: >-
+  Initial Umbrel community package using the official Bitwarden Lite image.
+  Configure the installation ID and key before first use.
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: true
