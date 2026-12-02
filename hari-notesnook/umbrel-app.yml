@@ -4,7 +4,7 @@ name: Notesnook Sync Server
 tagline: Self-hosted Notesnook sync, identity and storage
 icon: https://notesnook.com/favicon.ico
 category: Notes
-version: "1.0.0"
+version: "1.0.1"
 port: 80
 description: >-
   Self-host the official Notesnook backend stack on Umbrel, including sync,
@@ -18,7 +18,7 @@ submission: https://github.com/haritvsmurali/hari-umbrel-community-app-store
 repo: https://github.com/streetwriters/notesnook-sync-server
 support: https://github.com/streetwriters/notesnook-sync-server/issues
 releaseNotes: >-
-  Initial Umbrel package based on the official Notesnook Sync Server Docker
+  Fixes the Umbrel app proxy hostname. Based on the official Notesnook Sync Server Docker
   deployment. Includes the complete required backend stack and a setup guide.
 dependencies: []
 path: ""
