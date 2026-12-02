@@ -7,6 +7,7 @@ A small community app store for my Umbrel installations.
 - **Pocket ID** — self-hosted OpenID Connect identity provider with passkey authentication.
 - **Kodi** — lightweight headless Kodi server with browser-based library browsing and playback control.
 - **Filen WebDAV** — connect Filen through Rclone and expose it as a password-protected WebDAV service.
+- **Notesnook Sync Server** — self-host the official Notesnook sync, identity, SSE, Monograph and attachment-storage backend.
 
 ## Add this store to umbrelOS
 
@@ -60,3 +61,17 @@ A small community app store for my Umbrel installations.
 - https://pocket-id.org/docs/setup/installation
 - https://pocket-id.org/docs/configuration/environment-variables
 - https://pocket-id.org/docs/setup/reverse-proxy
+
+
+## Notesnook self-hosting notes
+
+- The package runs the official Streetwriters stack: MongoDB, Silo (S3-compatible attachment storage), identity, sync API, SSE and Monograph.
+- It is configured for this Umbrel's Tailscale MagicDNS hostname: `hari-umbrel.tail9236ff.ts.net`. Notesnook devices must be connected to the same tailnet.
+- The four client URLs are Sync `http://hari-umbrel.tail9236ff.ts.net:5264`, Auth `http://hari-umbrel.tail9236ff.ts.net:8264`, Events/SSE `http://hari-umbrel.tail9236ff.ts.net:7264`, and Monograph `http://hari-umbrel.tail9236ff.ts.net:6264`.
+- Silo attachments are served on port `9000`; this URL is configured on the server and is not entered into the Notesnook client.
+- The app password is used as the Notesnook API secret and Silo root password. Keep it safe.
+- SMTP is not configured. Switch the first account's 2FA to an authenticator app immediately; email-based 2FA and password resets will not work without SMTP.
+- After creating the account(s), set `DISABLE_SIGNUPS=true` in the identity, sync and SSE service environments and redeploy.
+- This is experimental/unsupported self-hosting according to Streetwriters. Back up both MongoDB and Silo data. Do not port-forward the service ports to the public internet.
+- The app's landing page provides the client configuration steps. If your Tailscale hostname changes, update the URLs in `hari-notesnook/docker-compose.yml` and redeploy.
+- Upstream: https://github.com/streetwriters/notesnook-sync-server
