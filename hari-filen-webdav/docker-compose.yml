@@ -1,0 +1,58 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hari-filen-webdav_gui_1
+      APP_PORT: 8687
+      PROXY_AUTH_ADD: "false"
+
+  gui:
+    image: rclone/rclone:latest
+    init: true
+    restart: unless-stopped
+    command:
+      - rcd
+      - --config
+      - /config/rclone.conf
+      - --rc-addr
+      - 0.0.0.0:8687
+      - --rc-user
+      - hari
+      - --rc-pass
+      - ${APP_PASSWORD}
+      - --rc-web-gui
+      - --rc-web-gui-no-open-browser
+    volumes:
+      - ${APP_DATA_DIR}/config:/config
+    environment:
+      TZ: Asia/Kolkata
+
+  webdav:
+    image: rclone/rclone:latest
+    init: true
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "Waiting for a Filen remote to be configured in the Rclone web interface..."
+        until rclone listremotes --config /config/rclone.conf 2>/dev/null | grep -qx 'filen:'; do
+          sleep 5
+        done
+        echo "Filen remote found. Starting WebDAV on port 8686."
+        exec rclone serve webdav filen: \
+          --config /config/rclone.conf \
+          --addr 0.0.0.0:8686 \
+          --user hari \
+          --pass "$$APP_PASSWORD" \
+          --vfs-cache-mode writes \
+          --cache-dir /cache \
+          --vfs-cache-max-size 2G
+    environment:
+      APP_PASSWORD: "${APP_PASSWORD}"
+      TZ: Asia/Kolkata
+    ports:
+      - "8686:8686"
+    volumes:
+      - ${APP_DATA_DIR}/config:/config
+      - ${APP_DATA_DIR}/cache:/cache
