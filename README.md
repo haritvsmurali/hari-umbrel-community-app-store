@@ -8,6 +8,7 @@ A small community app store for my Umbrel installations.
 - **Kodi** — lightweight headless Kodi server with browser-based library browsing and playback control.
 - **Filen WebDAV** — connect Filen through Rclone and expose it as a password-protected WebDAV service.
 - **Notesnook Sync Server** — self-host the official Notesnook sync, identity, SSE, Monograph and attachment-storage backend.
+- **Bitwarden** — official Bitwarden Lite self-hosted password manager server (not Vaultwarden).
 
 ## Add this store to umbrelOS
 
@@ -19,17 +20,17 @@ A small community app store for my Umbrel installations.
 
 4. Open **Hari's Umbrel Apps**, choose an app, and install it.
 
-## Filen WebDAV notes
+## Bitwarden notes
 
-- Open the app in Umbrel and sign in to the Rclone web interface using username `hari` and the app-generated password shown by Umbrel.
-- In the Rclone interface, create a remote named `filen`, choose the `Filen` storage type, and enter your Filen email and password. Complete the two-factor authentication prompt if your Filen account uses 2FA.
-- Rclone's official Filen backend was introduced in Rclone 1.73. The container uses the official `rclone/rclone` image.
-- Once the `filen` remote is saved, the WebDAV service starts automatically on port `8686`. It uses username `hari` and the same Umbrel-generated app password.
-- Connect a WebDAV client on your home network using `http://<UMBREL-LAN-IP>:8686`, or remotely through Tailscale using `http://<UMBREL-TAILSCALE-IP>:8686`.
-- No router port forwarding is required. Do not expose the Rclone management interface or WebDAV port to the public internet.
-- The Rclone management interface has powerful remote-control capabilities. Keep it restricted to your trusted Umbrel access path and use a strong Umbrel app password.
-- Filen credentials and the Rclone configuration are stored persistently under the app data directory. Back up this directory securely.
-- This package is a community integration, not an official Filen or Umbrel release.
+- Uses Bitwarden's official `ghcr.io/bitwarden/lite` image from `bitwarden/self-host`; it does not use Vaultwarden.
+- Uses SQLite and stores the database and server data persistently under the app data directory mounted at `/etc/bitwarden`.
+- Before relying on the server, generate an Installation ID and Installation Key at https://bitwarden.com/host/. Then replace the two clearly marked placeholder values (`BW_INSTALLATION_ID` and `BW_INSTALLATION_KEY`) in the installed app's `docker-compose.yml` and restart the app. Do not commit your generated key to this public repository.
+- The app proxy provides HTTPS to clients. The Bitwarden Lite container listens internally on HTTP port 8080; SSL is terminated by Umbrel's proxy.
+- Use the Bitwarden app's **Self-hosted environment** setting and enter `https://<your-umbrel-device-domain>:8443`. Use the same URL consistently on your phone, browser extension and desktop client.
+- The first account can be registered through the web vault. Once the intended account(s) have been created, disable public registration by setting `globalSettings__disableUserRegistration: "true"` in the service environment and restarting.
+- Keep this service on a trusted LAN/private VPN. Do not port-forward it directly to the public internet.
+- Back up the complete app data directory regularly. The SQLite database contains your encrypted vault data; losing it means losing access to the self-hosted vault.
+- This is a community Umbrel package, not an official Umbrel release. The server image itself is published by Bitwarden.
 
 ## Kodi notes
 
@@ -61,7 +62,6 @@ A small community app store for my Umbrel installations.
 - https://pocket-id.org/docs/setup/installation
 - https://pocket-id.org/docs/configuration/environment-variables
 - https://pocket-id.org/docs/setup/reverse-proxy
-
 
 ## Notesnook self-hosting notes
 
