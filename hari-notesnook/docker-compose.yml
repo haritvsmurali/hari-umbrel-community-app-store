@@ -3,7 +3,6 @@ version: "3.7"
 # Notesnook requires distinct reachable URLs for sync, identity, SSE and
 # Monograph. Attachments are served by Silo and are configured server-side.
 # This package uses the Tailscale MagicDNS name already used by this Umbrel.
-x-notesnook-public-host: &public-host "hari-umbrel.tail9236ff.ts.net"
 
 services:
   app_proxy:
@@ -15,8 +14,22 @@ services:
   guide:
     image: nginx:1.27-alpine
     restart: on-failure
-    volumes:
-      - ./index.html:/usr/share/nginx/html/index.html:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /usr/share/nginx/html/index.html <<'HTML'
+        <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notesnook self-hosted</title>
+        <style>body{max-width:760px;margin:48px auto;padding:0 22px;background:#111827;color:#e5e7eb;font:16px/1.6 system-ui}code{color:#a7f3d0;overflow-wrap:anywhere}li{margin:8px 0}.note{border:1px solid #374151;border-radius:12px;padding:16px;margin:18px 0}</style></head><body>
+        <h1>Notesnook self-hosted server</h1><p>The official Notesnook backend stack is running on this Umbrel.</p>
+        <div class="note"><b>Access:</b> These endpoints use your Tailscale hostname. Connect each Notesnook device to the same tailnet first. Traffic is encrypted by Tailscale; the service URLs use HTTP inside that private network.</div>
+        <h2>Configure Notesnook</h2><ol><li>Back up your existing notes, then log out. A self-hosted account is separate from your Notesnook hosted account.</li><li>Open Settings → Customization → Servers.</li><li>Sync: <code>http://hari-umbrel.tail9236ff.ts.net:5264</code></li><li>Auth: <code>http://hari-umbrel.tail9236ff.ts.net:8264</code></li><li>Events/SSE: <code>http://hari-umbrel.tail9236ff.ts.net:7264</code></li><li>Monograph: <code>http://hari-umbrel.tail9236ff.ts.net:6264</code></li><li>Test connection, save, then create a new account.</li></ol>
+        <p>Attachments are served by the internal S3-compatible service at <code>http://hari-umbrel.tail9236ff.ts.net:9000</code>; you do not enter this URL in the client.</p>
+        <div class="note"><b>2FA:</b> SMTP is not configured. After creating your account, immediately switch 2FA to an authenticator app. Email-based 2FA and password resets will not work without SMTP.</div>
+        <p>After creating the account(s) you need, set <code>DISABLE_SIGNUPS=true</code> for identity-server, notesnook-server and sse-server, then redeploy. Do not port-forward these ports to the public internet.</p>
+        <p>Self-hosting is experimental/unsupported by Streetwriters. Back up the app data directory, including MongoDB and S3 data.</p>
+        <p><a href="https://github.com/streetwriters/notesnook-sync-server">Official upstream project</a></p></body></html>
+        HTML
+        nginx -g 'daemon off;'
 
   notesnook-db:
     image: mongo:7.0.12
@@ -25,7 +38,7 @@ services:
     volumes:
       - ${APP_DATA_DIR}/mongodb:/data/db
     healthcheck:
-      test: ["CMD-SHELL", "echo 'try { rs.status() } catch (err) { rs.initiate() }; db.runCommand('ping').ok' | mongosh mongodb://localhost:27017 --quiet"]
+      test: ["CMD-SHELL", "mongosh mongodb://localhost:27017 --quiet --eval 'try { rs.status() } catch (e) { rs.initiate() }; db.runCommand({ping:1}).ok'"]
       interval: 40s
       timeout: 30s
       retries: 3
