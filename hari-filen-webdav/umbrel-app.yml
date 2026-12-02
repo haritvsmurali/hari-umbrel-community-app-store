@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: hari-filen-webdav
+name: Filen WebDAV
+tagline: Access your Filen cloud through WebDAV
+icon: https://filen.io/favicon.ico
+category: Utilities
+version: "1.0.0"
+port: 8687
+description: >-
+  Connect your Filen cloud account using Rclone's official Filen backend,
+  then access your files from Android and other WebDAV clients.
+
+  The app includes Rclone's browser-based setup interface and a persistent
+  WebDAV service. Your Filen credentials are stored in the app's private
+  persistent configuration directory.
+developer: Rclone contributors
+website: https://rclone.org/
+submitter: Hari
+submission: https://github.com/haritvsmurali/hari-umbrel-community-app-store
+repo: https://github.com/rclone/rclone
+support: https://forum.rclone.org/
+releaseNotes: >-
+  Initial release. Includes Rclone's web interface for creating the Filen
+  remote and a WebDAV endpoint on port 8686.
+dependencies: []
+path: ""
+defaultUsername: "hari"
+defaultPassword: ""
+deterministicPassword: true
